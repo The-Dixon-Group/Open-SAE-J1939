@@ -187,7 +187,7 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                 
                 case CMD_06:
                     //Handle command 6 (Read retain reset input)
-                    if(GetRetainInputStatus()){
+                    if(PORT_PinRead(RET_BYP_PIN)){
                        SAE_J1939_Send_UUT_Response(j1939,HIGH_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);  
                     }
                     else{
