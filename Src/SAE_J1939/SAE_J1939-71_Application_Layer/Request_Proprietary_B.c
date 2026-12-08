@@ -157,8 +157,8 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     break;
 
                 case CMD_03:
-                    // Handle command 0x03 (Read Aux input 1)
-                    if(GetAuxStatus(AUX1_INPUT)){
+                    // Handle command 0x03 (Read Aux input 1) 
+                    if(PORT_PinRead(AUX1_PIN)){
                         SAE_J1939_Send_UUT_Response(j1939,HIGH_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);    
                     }
                     else{
@@ -168,7 +168,7 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     
                 case CMD_04:
                     // Handle command 0x04 (Read Aux input 2)
-                    if(GetAuxStatus(AUX2_INPUT)){
+                    if(PORT_PinRead(AUX2_PIN)){
                         SAE_J1939_Send_UUT_Response(j1939,HIGH_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);    
                     }
                     else{
@@ -176,8 +176,8 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     }
                     break;
                 case CMD_05:
-                    // Handle command 0x05 (Read Aux input 3)
-                    if(GetAuxStatus(AUX3_INPUT)){
+                    // Handle command 0x05 (Read Aux input 3);  
+                    if(PORT_PinRead(AUX3_PIN)){
                         SAE_J1939_Send_UUT_Response(j1939,HIGH_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);    
                     }
                     else{
@@ -293,7 +293,7 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     
                  case CMD_2D:
                     // Handle command 0x2D (Turn off all lights)
-                    for (int i = 0; i < 20; i++){
+                    for (int i = 0; i < 21; i++){
                         SetLEDColor(i, (COLOR_t){0, 0, 0}, 0);
                     }
                     //Send Acknowledgement
@@ -302,7 +302,7 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     
                 case CMD_2E:
                     // Handle command 0x2E (Turn All LEDs Red)
-                    for (int i = 0; i < 20; i++){
+                    for (int i = 0; i < 21; i++){
                         SetLEDColor(i, (COLOR_t){0, DEFAULT_BRIGHTNESS, 0}, 0);
                     }
                     
@@ -311,7 +311,7 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     break;     
                 case CMD_2F:
                     // Handle command 0x2F (Turn All LEDs Green)
-                    for (int i = 0; i < 20; i++){
+                    for (int i = 0; i < 21; i++){
                         SetLEDColor(i, (COLOR_t){DEFAULT_BRIGHTNESS, 0, 0}, 0);
                     }
                     
@@ -321,7 +321,7 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     break;       
                 case CMD_30:
                     // Handle command 0x30 (Turn All LEDs Blue)
-                    for (int i = 0; i < 20; i++){
+                    for (int i = 0; i < 21; i++){
                         SetLEDColor(i, (COLOR_t){0, 0, DEFAULT_BRIGHTNESS}, 0);
                     }
                     
