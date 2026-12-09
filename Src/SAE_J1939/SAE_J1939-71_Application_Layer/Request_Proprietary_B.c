@@ -328,6 +328,15 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                     //Send Acknowledgement
                     SAE_J1939_Send_UUT_Response(j1939,ACK_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);
                     break;
+                case CMD_31:
+                    // Handle command 0x31 (Turn All LEDs White)
+                    for (int i = 0; i < 21; i++){
+                        SetLEDColor(i, (COLOR_t){DEFAULT_BRIGHTNESS, DEFAULT_BRIGHTNESS, DEFAULT_BRIGHTNESS}, 0);
+                    }
+                    
+                    //Send Acknowledgement
+                    SAE_J1939_Send_UUT_Response(j1939,ACK_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);
+                    break;
 
                 default:
                     // Unknown or unsupported command
