@@ -278,7 +278,16 @@ void SAE_J1939_Read_Response_Request_Proprietary_B(J1939* j1939, uint8_t SA, uin
                 case CMD_19:
                     CheckChannelVoltage(BANK0, 7, 19);
                     break;                     
-                   
+                
+                case CMD_22:
+                    if(GetRackConnectionStatus() == RACK_STATE_CONNECTED){
+                       SAE_J1939_Send_UUT_Response(j1939,ACK_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);  
+                    }
+                    else{
+                       SAE_J1939_Send_UUT_Response(j1939,NAK_RESPONSE,SYSTEM_STATUS_DEFAULT_PRIORITY);
+                    }
+                    break;                     
+                      
                 case CMD_2B:
                     // Handle command 0x2B (float relay de-energize)
                     DeEnergizeFloatRelay(); 
